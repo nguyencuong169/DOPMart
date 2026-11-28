@@ -18,14 +18,8 @@
 
 /* The image takes the largest area on each shelf; warm color frames the pack. */
 .shelves .dop-section:has(.shelf) {
-  padding: clamp(16px,2vw,32px);
+  padding-block: clamp(16px,2vw,32px);
   border-radius: calc(var(--radius) * 1.4);
-}
-.shelves .dop-section:has([data-shelf="sales"]) {
-  background: linear-gradient(112deg,#fbefe5,#fff7ea);
-}
-.shelves .dop-section:has([data-shelf="best"]) {
-  background: linear-gradient(115deg,#fff1d3,#fcf6e9);
 }
 .shelves .dop-section:has([data-shelf="combos"]) { padding-inline: 0; }
 .shelves .shelf-card {
@@ -64,7 +58,7 @@
   .combo-offer img { height: 112px; object-fit: contain; }
 }
 @media(max-width:600px) {
-  .shelves .dop-section:has(.shelf) { padding: 14px 10px; }
+  .shelves .dop-section:has(.shelf) { padding: 14px 0; }
   .shelves .dop-section:has([data-shelf="combos"]) { padding-inline: 0; }
   .shelves .shelf-card { padding: 10px; }
   .sale-prices del { font-size: 12px; }

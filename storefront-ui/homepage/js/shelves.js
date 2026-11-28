@@ -6,7 +6,7 @@
   const requested = new URLSearchParams(location.search).get('id');
   const current = ids.includes(requested) ? requested : 'cola';
   const groups = {
-    new:newArrivals.slice(0,4), sales:Object.keys(saleReferencePrices), best:rank(delivered,ids).slice(0,4),
+    new:newArrivals.slice(0,4), sales:Object.keys(saleReferencePrices), best:['water','lays','redbull','cola'],
     combos:ids.filter(id=>categoryOf[id]===5),
     related:ids.filter(id=>id!==current && categoryOf[id]===categoryOf[current]).slice(0,4),
     pairs:rank(delivered.filter(items=>items.includes(current)),ids.filter(id=>categoryOf[id]!==categoryOf[current])).slice(0,3)

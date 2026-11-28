@@ -18,7 +18,7 @@ const catalog = {
 };
 
 // Reference prices for the storefront preview. Checkout uses the catalog price.
-const saleReferencePrices = { cola: 18750, lays: 22500, noodle: 10000, choco: 50000 };
+const saleReferencePrices = { cola: 18750, lays: 22500, noodle: 10000, redbull: 18750 };
 
 const categoryOf = {cola:0,water:0,redbull:0,sting:0,'cola-bottle':0,lays:1,classic44:1,spicy:1,peanuts:1,noodle:2,modern:2,choco:3,chinsu:4,office:5,energy:5,noodles:5};
 const categoryNames = ['Đồ uống','Snack','Mì & Ăn liền','Bánh kẹo','Đồ khô','Combo'];

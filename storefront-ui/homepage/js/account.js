@@ -141,15 +141,18 @@ const sampleIds = savedCards.map(card => card.querySelector('[data-add]').datase
 if (localStorage.getItem(favoriteKey) === null) {
   localStorage.setItem(favoriteKey, JSON.stringify(sampleIds));
 }
-const waterCard = savedCards[0].cloneNode(true);
-waterCard.querySelector('img').src = 'assets/images/water.webp';
-waterCard.querySelector('b').textContent = 'Nước suối Lavie 500ml';
-waterCard.querySelector('footer').firstChild.textContent = '7.000đ';
-const waterButton = waterCard.querySelector('button');
-waterButton.dataset.add = 'water';
-waterButton.setAttribute('aria-label', 'Thêm nước suối Lavie vào giỏ');
-waterButton.onclick = savedCards[0].querySelector('button').onclick;
-savedCards.push(waterCard);
+for (const id of Object.keys(catalog)) {
+  if (sampleIds.includes(id)) continue;
+  const card = savedCards[0].cloneNode(true);
+  card.querySelector('img').src = productImage(id);
+  card.querySelector('b').textContent = catalog[id][0];
+  card.querySelector('footer').firstChild.textContent = catalog[id][1].toLocaleString('vi-VN') + 'đ';
+  const button = card.querySelector('button');
+  button.dataset.add = id;
+  button.setAttribute('aria-label', 'Thêm ' + catalog[id][0] + ' vào giỏ');
+  button.onclick = savedCards[0].querySelector('button').onclick;
+  savedCards.push(card);
+}
 function renderFavorites() {
   const ids = new Set(JSON.parse(localStorage.getItem(favoriteKey) || '[]'));
   savedGrid.replaceChildren();

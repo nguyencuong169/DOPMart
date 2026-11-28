@@ -1,4 +1,4 @@
-const ids = ['cola', 'lays', 'choco', 'water', 'noodle'];
+const ids = Object.keys(catalog);
 const requested = new URLSearchParams(location.search).get('id');
 const id = ids.includes(requested) ? requested : 'cola';
 const [name, price, stock] = catalog[id];
@@ -8,7 +8,7 @@ const priceText = price.toLocaleString('vi-VN') + 'đ';
 document.title = name + ' | DOP Mart';
 get('#name').textContent = name;
 get('.detail-price').textContent = priceText;
-get('#photo').src = 'assets/images/' + id + '.webp';
+get('#photo').src = productImage(id);
 get('#photo').alt = name;
 get('#stock').textContent = stock ? 'Còn ' + stock + ' sản phẩm' : '';
 for (const item of [id, ...ids.filter(other => other !== id)].slice(0, 3)) {
@@ -16,7 +16,7 @@ for (const item of [id, ...ids.filter(other => other !== id)].slice(0, 3)) {
   link.href = 'product.html?id=' + item;
   if (item === id) link.setAttribute('aria-current', 'page');
   const image = new Image();
-  image.src = 'assets/images/' + item + '.webp';
+  image.src = productImage(item);
   image.alt = catalog[item][0];
   link.append(image);
   get('.thumbs').append(link);
@@ -64,7 +64,7 @@ const descriptions = {
   water: 'Nước suối La Vie, chai 500 ml.',
   noodle: 'Mì ly Hảo Hảo vị tôm chua cay.'
 };
-const sections = {description: descriptions[id], info: 'Danh mục: ' + categories[id], reviews: 'Chưa có đánh giá.'};
+const sections = {description: descriptions[id] || name, info: 'Danh mục: ' + categoryNames[categoryOf[id]], reviews: 'Chưa có đánh giá.'};
 for (const button of document.querySelectorAll('[data-section]')) {
   button.onclick = () => {
     for (const tab of document.querySelectorAll('[data-section]')) tab.setAttribute('aria-pressed', String(tab === button));

@@ -7,10 +7,10 @@ import '@fontsource/barlow-condensed/vietnamese-800.css'
 import '@fontsource/barlow-condensed/latin-800-italic.css'
 import '@fontsource/barlow-condensed/vietnamese-800-italic.css'
 import { useCartStore } from '../../stores/cartStore'
-import drinkImg from '../../assets/products/drinks.webp'
-import noodleImg from '../../assets/products/noodles.webp'
-import seaweedImg from '../../assets/products/healthy.webp'
-import spicyImg from '../../assets/products/spicy.webp'
+const drinkImg = import.meta.env.BASE_URL + 'assets/products/collections/drinks.webp'
+const noodleImg = import.meta.env.BASE_URL + 'assets/products/collections/noodles.webp'
+const seaweedImg = import.meta.env.BASE_URL + 'assets/products/collections/healthy.webp'
+const spicyImg = import.meta.env.BASE_URL + 'assets/products/collections/spicy.webp'
 
 // Bấm "Xem giỏ hàng →" sau khi thêm: gắn vào route giỏ hàng của bạn ở nơi dùng component
 const emit = defineEmits(['view-cart'])

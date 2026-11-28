@@ -22,7 +22,7 @@ function filteredOrders() {
 function row(order) {
  const {id,date,time,state,total,items} = order;
  const previewSize = id === 'DOP241125-0027' ? 2 : 3;
- const photos = items.slice(0,previewSize).map(key=>'<img src="assets/images/'+key+'.webp" alt="'+catalog[key][0]+'">').join('');
+ const photos = items.slice(0,previewSize).map(key=>'<img src="public/assets/products/'+key+'.webp" alt="'+catalog[key][0]+'">').join('');
  const buttons = (state==='done'?'<button class="buy" data-action="buy">Mua lại</button>':'')
    + '<button data-action="detail">Xem chi tiết →</button>'
    + (state==='waiting'?'<button data-action="cancel">Hủy đơn</button>':'');

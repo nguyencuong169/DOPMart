@@ -8,7 +8,7 @@ from collections import deque
 source = Image.open(sys.argv[1])
 if source.size != (1536, 1024):
     raise ValueError("Expected the approved board at 1536 x 1024")
-output = Path(__file__).resolve().parent.parent / "assets/images/deals"
+output = Path(__file__).resolve().parent.parent / "public/assets/products/deals"
 output.mkdir(parents=True, exist_ok=True)
 regions = {
     "hero": (697, 113, 1076, 419),

@@ -2,10 +2,10 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { ChevronLeft, ChevronRight, ShoppingBag, CheckCircle2 } from 'lucide-vue-next'
 import { useCartStore } from '../../stores/cartStore'
-import drinkImg from '../../assets/products/drinks.webp'
-import noodleImg from '../../assets/products/noodles.webp'
-import seaweedImg from '../../assets/products/candy.webp'
-import spicyImg from '../../assets/products/spicy.webp'
+const drinkImg = import.meta.env.BASE_URL + 'assets/products/collections/drinks.webp'
+const noodleImg = import.meta.env.BASE_URL + 'assets/products/collections/noodles.webp'
+const seaweedImg = import.meta.env.BASE_URL + 'assets/products/collections/candy.webp'
+const spicyImg = import.meta.env.BASE_URL + 'assets/products/collections/spicy.webp'
 
 const cart = useCartStore()
 const index = ref(0)

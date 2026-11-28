@@ -369,7 +369,7 @@
 .hero {
   position: relative;
   height: 24.87vw;
-  background: url('../../assets/images/hero-art-top.webp') top right / 51.823% auto no-repeat, radial-gradient(ellipse at -8% 67%, #ffdf80 0 10%, transparent 10.2%), #fcf4eb;
+  background: url('../../public/assets/products/hero-art-top.webp') top right / 51.823% auto no-repeat, radial-gradient(ellipse at -8% 67%, #ffdf80 0 10%, transparent 10.2%), #fcf4eb;
 }
 
 .hero::after {
@@ -378,7 +378,7 @@
   inset: auto 0 0 auto;
   width: 58.333%;
   height: 40.32%;
-  background: url('../../assets/images/hero-bottom.webp') bottom / 100% 100% no-repeat;
+  background: url('../../public/assets/products/hero-bottom.webp') bottom / 100% 100% no-repeat;
 }
 .hero-inner {
   display: block;
@@ -525,7 +525,7 @@
   .hero::after {
     width: 65%;
     height: 57%;
-    background-image: url('../../assets/images/mobile-basket.webp');
+    background-image: url('../../public/assets/products/mobile-basket.webp');
   }
 
   .hero-copy {

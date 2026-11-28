@@ -16,7 +16,7 @@
     if (icon === 'heart') link.id = 'mobile-fav';
     if (href === page || (icon === 'grid' && page === 'product.html') ||
         (icon === 'account' && page === 'login.html')) link.setAttribute('aria-current', 'location');
-    link.innerHTML = `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/images/ui-icons.svg#${icon}"/></svg><span>${label}</span>`;
+    link.innerHTML = `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="public/assets/products/ui-icons.svg#${icon}"/></svg><span>${label}</span>`;
     nav.append(link);
   }
   document.currentScript.before(nav);

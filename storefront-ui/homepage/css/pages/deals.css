@@ -26,7 +26,7 @@
 @media(max-width:600px){.offer-hero .deal-art{max-height:none}}
 .offer-copy strong{font-weight:700}
 .offer-stamp span{position:relative;isolation:isolate;background:transparent;padding:.55em 1em}
-.offer-stamp span::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brand);mask:url("../../assets/images/deals/seal.svg") center/100% 100% no-repeat}
+.offer-stamp span::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brand);mask:url("../../public/assets/products/deals/seal.svg") center/100% 100% no-repeat}
 .voucher{mask:radial-gradient(circle 6px at 0 50%,transparent 99%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 99%,#000) right/51% 100% no-repeat}
 @media(min-width:1001px){
  .announcement{height:2.35vw;display:flex;align-items:center;justify-content:center;gap:6px;padding:0}

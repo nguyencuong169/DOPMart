@@ -22,10 +22,10 @@
   border-radius: calc(var(--radius) * 1.4);
 }
 .shelves .dop-section:has([data-shelf="sales"]) {
-  background: linear-gradient(112deg,#ffe1ce,#fff1cc);
+  background: linear-gradient(112deg,#fbefe5,#fff7ea);
 }
 .shelves .dop-section:has([data-shelf="best"]) {
-  background: linear-gradient(115deg,#ffdf79,#fff0c4);
+  background: linear-gradient(115deg,#fff1d3,#fcf6e9);
 }
 .shelves .dop-section:has([data-shelf="combos"]) { padding-inline: 0; }
 .shelves .shelf-card {

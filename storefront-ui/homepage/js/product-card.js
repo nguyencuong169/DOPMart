@@ -1,5 +1,5 @@
 const productCard = (() => {
-  const icon = id => `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/images/ui-icons.svg#${id}"/></svg>`;
+  const icon = id => `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="public/assets/products/ui-icons.svg#${id}"/></svg>`;
   const money = value => value.toLocaleString('vi-VN') + 'đ';
   const read = (key, fallback) => JSON.parse(localStorage.getItem(key) || fallback);
   function render(id, section = '') {

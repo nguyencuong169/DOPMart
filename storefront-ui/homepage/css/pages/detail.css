@@ -29,3 +29,5 @@ body { background: #fcfaf7; }
   .buy-row { gap: 8px; }
   .buy-row .btn { flex: 1; }
 }
+.thumbs a, .photo { background: #fcfaf7; border-color: rgb(97 72 46 / 9%); }
+.thumbs img, .photo img { mix-blend-mode: multiply; }

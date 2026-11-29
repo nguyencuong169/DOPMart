@@ -544,7 +544,7 @@ onMounted(loadProducts)
           class="ad-pagination-btn"
           :disabled="page === 1"
           @click="
-            page--
+            page--;
             loadProducts()
           "
         >
@@ -554,7 +554,7 @@ onMounted(loadProducts)
           class="ad-pagination-btn"
           :disabled="page >= totalPages"
           @click="
-            page++
+            page++;
             loadProducts()
           "
         >
@@ -822,7 +822,7 @@ onMounted(loadProducts)
             type="button"
             class="btn-primary"
             @click="
-              importResult = null
+              importResult = null;
               closeImport()
             "
           >

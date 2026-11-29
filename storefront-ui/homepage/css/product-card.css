@@ -140,3 +140,46 @@
  .shelves .dop-section:has(> h2#Combos) .merch-card .merch-art{height:120px}
  .shelves .dop-section:has(> h2#Combos) .merch-card footer{grid-column:2;grid-row:2}
 }
+
+
+/* Unified combo campaign card: reuse the DOP New promo artwork language. */
+.merch-card.merch-combo {
+  position:relative;
+  overflow:hidden;
+  min-height:250px;
+  padding:clamp(14px,1.35vw,22px);
+  color:#fff;
+  border:0;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 100% 100%,#ffc531 0 25%,transparent 25.5%),
+    linear-gradient(125deg,#b83227 0%,#ed5239 72%,#f47743 100%);
+  box-shadow:0 8px 22px rgb(137 48 27 / 12%);
+}
+.merch-card.merch-combo::after {
+  content:"";
+  position:absolute;
+  width:44%;
+  height:70%;
+  right:-8%;
+  bottom:-22%;
+  border-radius:50%;
+  background:rgb(255 207 77 / 22%);
+  pointer-events:none;
+}
+.merch-combo .merch-tools,.merch-combo .merch-link,.merch-combo footer {position:relative;z-index:1}
+.merch-combo .merch-chip {background:#ffdf79;color:#8b2c19}
+.merch-combo .merch-art {height:clamp(145px,15vw,205px)}
+.merch-combo .merch-art::after {background:radial-gradient(ellipse,#702b1d55,transparent 72%)}
+.merch-combo .merch-art img {max-width:94%;max-height:94%;filter:drop-shadow(0 9px 8px rgb(65 20 12 / 22%))}
+.merch-combo .merch-link b {color:#fff;white-space:normal;font-size:clamp(16px,1.35vw,21px);line-height:1.25}
+.merch-combo footer strong {color:#fff;font-size:clamp(18px,1.55vw,24px)}
+.merch-combo footer del {color:#ffe1d7}
+.merch-combo .merch-heart {color:#fff}
+.merch-combo .merch-add {background:#fff;color:#b83227;border-radius:13px}
+@media(max-width:700px) {
+ .merch-card.merch-combo {min-height:190px;padding:12px;border-radius:18px}
+ .merch-combo .merch-art {height:126px}
+ .merch-combo .merch-link b {font-size:15px}
+ .merch-combo footer strong {font-size:17px}
+}

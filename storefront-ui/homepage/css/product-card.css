@@ -127,3 +127,16 @@
     scroll-snap-align:start;
   }
 }
+
+/* Home combo cards share the generous campaign-card footprint. */
+.shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]>.merch-card{width:100%;min-width:0}
+.shelves .dop-section:has(> h2#Combos) .merch-card .merch-art{height:clamp(150px,16vw,230px)}
+@media(max-width:700px){
+ .shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]{grid-template-columns:1fr}
+ .shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]>.merch-card{display:grid;grid-template-columns:minmax(110px,36%) 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:8px 12px;min-height:168px;padding:12px}
+ .shelves .dop-section:has(> h2#Combos) .merch-card .merch-tools{grid-column:1/-1;grid-row:1}
+ .shelves .dop-section:has(> h2#Combos) .merch-card .merch-link{grid-column:1;grid-row:2/4}
+ .shelves .dop-section:has(> h2#Combos) .merch-card .merch-art{height:120px}
+ .shelves .dop-section:has(> h2#Combos) .merch-card footer{grid-column:2;grid-row:2}
+}

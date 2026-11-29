@@ -64,8 +64,8 @@ body:has(.catalog) { background: #fcfaf7; }
 
 /* Keep the horizontal category filters clear of the sticky header. */
 @media(max-width:700px) {
-  .catalog-layout > aside { padding-top:8px; }
+  .catalog-layout > aside { padding-top:14px; }
   .catalog-layout > aside h2 { padding-top:2px; }
-  .catalog-layout .filters { margin-top:8px; padding-top:2px; scroll-margin-top:calc(60px + 12px); }
+  .catalog-layout .filters { margin-top:12px; padding-top:4px; scroll-margin-top:calc(60px + 12px); }
   .catalog-layout > section { scroll-margin-top:76px; }
 }

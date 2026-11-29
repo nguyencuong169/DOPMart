@@ -2,6 +2,16 @@ const productCard = (() => {
   const icon = id => `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="public/assets/products/ui-icons.svg#${id}"/></svg>`;
   const money = value => value.toLocaleString('vi-VN') + 'đ';
   const read = (key, fallback) => JSON.parse(localStorage.getItem(key) || fallback);
+  const shortNames = {
+    modern: 'Modern lẩu Thái tôm',
+    peanuts: 'Tân Tân cay 150g',
+    chinsu: 'CHIN-SU 250g',
+    noodle: 'Hảo Hảo chua cay',
+    water: 'La Vie 500ml',
+    office: 'Giải lao văn phòng',
+    energy: 'Năng lượng cả ngày',
+    noodles: 'Mì ăn liền tiện lợi'
+  };
   function render(id, section = '') {
     const [name, price] = catalog[id];
     const original = saleReferencePrices[id];
@@ -12,7 +22,7 @@ const productCard = (() => {
     return `<article class="merch-card${combo ? ' merch-combo' : ''}" data-id="${id}">
       <div class="merch-tools">${tag ? `<span class="merch-chip chip-${section}">${tag}</span>` : ''}
       <button class="merch-heart" aria-label="Yêu thích ${name}" aria-pressed="${read('dop-fav','[]').includes(id)}">${icon('heart')}</button></div>
-      <a href="product.html?id=${id}" class="merch-link"><span class="merch-art"><img loading="lazy" src="${productImage(id)}" alt=""></span><b>${name}</b></a>
+      <a href="product.html?id=${id}" class="merch-link"><span class="merch-art"><img loading="lazy" src="${productImage(id)}" alt=""></span><b title="${name}">${shortNames[id] || name}</b></a>
       <footer><div><strong>${money(price)}</strong>${original ? `<del>${money(original)}</del>` : ''}</div>
       <button class="merch-add" aria-label="Thêm ${name} vào giỏ">${icon('cart')}</button></footer></article>`;
   }

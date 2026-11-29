@@ -1318,11 +1318,11 @@ svg {
 .chip-new { color:#17613a; background:#d8f5dc; }
 .chip-sales { color:white; background:#b72e1c; }
 .chip-best,.chip-combos { color:#842b0e; background:#ffdc83; }
-.merch-link { display:flex; flex-direction:column; }
+.merch-link { min-width:0; display:flex; flex-direction:column; }
 .merch-art { position:relative; display:grid; place-items:center; height:clamp(110px,10vw,166px); isolation:isolate; }
 .merch-art::after { content:''; position:absolute; bottom:5%; left:26%; width:48%; height:9%; border-radius:50%; background:radial-gradient(ellipse,#50331945,transparent 72%); z-index:-1; }
 .merch-art img { width:84%; height:85%; object-fit:contain; position:absolute; filter:drop-shadow(1px 4px 3px #47270921); }
-.merch-link b { min-height:2.6em; font-size:clamp(14px,1.1vw,18px); line-height:1.3; margin:9px 0; }
+.merch-link b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:clamp(14px,1.1vw,18px); line-height:1.3; margin:9px 0; }
 .merch-card footer strong,.merch-card footer del { display:block; font-variant-numeric:tabular-nums; }
 .merch-card footer strong { color:var(--price); }
 .merch-card footer del { font-size:12px; color:var(--muted); }
@@ -1687,6 +1687,16 @@ const samples = [
   const icon = id => `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#${id}"/></svg>`;
   const money = value => value.toLocaleString('vi-VN') + 'đ';
   const read = (key, fallback) => JSON.parse(localStorage.getItem(key) || fallback);
+  const shortNames = {
+    modern: 'Modern lẩu Thái tôm',
+    peanuts: 'Tân Tân cay 150g',
+    chinsu: 'CHIN-SU 250g',
+    noodle: 'Hảo Hảo chua cay',
+    water: 'La Vie 500ml',
+    office: 'Giải lao văn phòng',
+    energy: 'Năng lượng cả ngày',
+    noodles: 'Mì ăn liền tiện lợi'
+  };
   function render(id, section = '') {
     const [name, price] = catalog[id];
     const original = saleReferencePrices[id];
@@ -1697,7 +1707,7 @@ const samples = [
     return `<article class="merch-card${combo ? ' merch-combo' : ''}" data-id="${id}">
       <div class="merch-tools">${tag ? `<span class="merch-chip chip-${section}">${tag}</span>` : ''}
       <button class="merch-heart" aria-label="Yêu thích ${name}" aria-pressed="${read('dop-fav','[]').includes(id)}">${icon('heart')}</button></div>
-      <a href="product.html?id=${id}" class="merch-link"><span class="merch-art"><img loading="lazy" src="${productImage(id)}" alt=""></span><b>${name}</b></a>
+      <a href="product.html?id=${id}" class="merch-link"><span class="merch-art"><img loading="lazy" src="${productImage(id)}" alt=""></span><b title="${name}">${shortNames[id] || name}</b></a>
       <footer><div><strong>${money(price)}</strong>${original ? `<del>${money(original)}</del>` : ''}</div>
       <button class="merch-add" aria-label="Thêm ${name} vào giỏ">${icon('cart')}</button></footer></article>`;
   }

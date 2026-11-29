@@ -727,7 +727,7 @@
 /* Use a clean transparent vector basket on mobile instead of the low-resolution crop. */
 @media(max-width:600px) {
   .hero::after {
-    background-image:url('../../public/assets/products/mobile-grocery-basket.svg');
+    background-image:url('mobile-grocery-basket.svg');
     background-size:contain;
     background-position:right bottom;
     background-repeat:no-repeat;

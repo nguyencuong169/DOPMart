@@ -16,7 +16,7 @@
     shelf.innerHTML=groups[key].map(id=>productCard(id,key)).join('');
     if (!groups[key].length) { shelf.closest('section').hidden=true; continue; }
     if (shelf.closest('.featured-shelf')) continue;
-    shelf.insertAdjacentHTML('beforeend','<a class="merch-all" href="products.html">Xem toàn bộ danh mục sản phẩm</a>');
+    if (!['related','pairs'].includes(key)) shelf.insertAdjacentHTML('beforeend','<a class="merch-all" href="products.html">Xem toàn bộ danh mục sản phẩm</a>');
   }
   for (const btn of document.querySelectorAll('.category')) btn.onclick=()=>{
     const group=Number(btn.dataset.category);

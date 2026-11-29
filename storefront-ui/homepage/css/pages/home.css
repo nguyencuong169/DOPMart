@@ -663,7 +663,7 @@
 /* Final alignment and image treatment refinements. */
 @media (max-width:600px) {
   .hero::after {
-    background-image:url('../../public/assets/products/hero-bottom.webp');
+    background-image:url('../../public/assets/products/cart-basket.webp');
     background-size:contain;
     background-position:right bottom;
     background-repeat:no-repeat;
@@ -695,3 +695,18 @@
   }
 }
 .category img { background:transparent; }
+
+/* Promotion card: keep the 30% copy and the promo artwork on one clean axis. */
+.today-offer { min-width:0; }
+.today-offer > span { flex:1 1 auto; min-width:0; }
+.today-offer img {
+  display:block;
+  flex:0 0 auto;
+  width:clamp(76px,18%,150px);
+  max-width:30%;
+  height:auto;
+  object-fit:contain;
+  object-position:center;
+  margin:0;
+  mix-blend-mode:multiply;
+}

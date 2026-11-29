@@ -129,7 +129,7 @@
 }
 
 /* Home combo cards share the generous campaign-card footprint. */
-.shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
+.shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,22px)}
 .shelves .dop-section:has(> h2#Combos) .shelf[data-shelf="combos"]>.merch-card{width:100%;min-width:0}
 .shelves .dop-section:has(> h2#Combos) .merch-card .merch-art{height:clamp(150px,16vw,230px)}
 @media(max-width:700px){

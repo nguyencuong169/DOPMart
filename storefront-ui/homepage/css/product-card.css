@@ -1,101 +1,481 @@
-#products.dop-section { margin-top: 26px; padding-inline: 0; }
-.shelf[data-shelf] { --columns:5; --shelf-gap:clamp(10px,1vw,18px); display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:var(--shelf-gap); align-items:stretch; }
-.merch-card,.merch-all { border-radius:var(--radius); min-width:0; }
-.merch-card { display:grid; grid-template-rows:auto 1fr auto; padding:clamp(10px,1vw,17px); background:var(--card-surface); border:0; box-shadow:0 2px 5px rgb(86 57 28 / 4%); }
-.merch-tools,.merch-card footer { display:flex; justify-content:space-between; align-items:center; gap:4px; }
-.merch-tools { min-height:40px; }
-.merch-card button { display:grid; place-items:center; min-width:42px; min-height:42px; border-radius:12px; }
-.merch-heart { margin-left:auto; background:transparent; color:var(--ink); }
-.merch-heart[aria-pressed="true"] { color:var(--price); }
-.merch-heart[aria-pressed="true"] svg { fill:currentColor; }
-.merch-chip { display:inline-flex; align-items:center; gap:3px; border-radius:20px; padding:4px 8px; white-space:nowrap; font-size:12px; font-weight:700; }
-.merch-chip svg { width:15px; height:15px; }
-.chip-new { color:#17613a; background:#d8f5dc; }
-.chip-sales { color:white; background:#b72e1c; }
-.chip-best,.chip-combos { color:#842b0e; background:#ffdc83; }
-.merch-link { min-width:0; display:flex; flex-direction:column; }
-.merch-art { position:relative; display:grid; place-items:center; height:clamp(110px,10vw,166px); isolation:isolate; }
-.merch-art::after { content:''; position:absolute; bottom:5%; left:26%; width:48%; height:9%; border-radius:50%; background:radial-gradient(ellipse,#50331945,transparent 72%); z-index:-1; }
-.merch-art img { width:84%; height:85%; object-fit:contain; position:absolute; filter:drop-shadow(1px 4px 3px #47270921); }
-.merch-link b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:clamp(14px,1.1vw,18px); line-height:1.3; margin:9px 0; }
-.merch-card footer strong,.merch-card footer del { display:block; font-variant-numeric:tabular-nums; }
-.merch-card footer strong { color:var(--price); }
-.merch-card footer del { font-size:12px; color:var(--muted); }
-.merch-add { background:var(--brand); color:white; }
-.merch-combo { color:white; background:radial-gradient(ellipse at 115% 112%,#ffc531 0 32%,transparent 33%),linear-gradient(125deg,#b43326,#ef533b); }
-.merch-combo .merch-heart,.merch-combo footer strong { color:white; }
-.merch-combo .merch-add { color:#ab321e; background:white; }
-.merch-all { display:grid; place-items:center; text-align:center; padding:20px; min-height:130px; border:1.5px dashed #a87652; color:#754421; font-weight:700; }
-@media(max-width:1000px) { .shelf[data-shelf] {--columns:3;} }
-@media(max-width:700px) { .shelf[data-shelf] {--columns:2;} .merch-card button {min-width:44px;min-height:44px;} .merch-chip {padding:4px 6px;font-size:11px;} }
-.merch-card:not(.merch-combo) .merch-art { mix-blend-mode: multiply; }
+#products.dop-section {
+  margin-top: 26px;
+  padding-inline: 0;
+}
+.shelf[data-shelf] {
+  --columns: 6;
+  --shelf-gap: clamp(10px, 1vw, 18px);
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--shelf-gap);
+  align-items: stretch;
+}
+.merch-card,
+.merch-all {
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.merch-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(10px, 1vw, 17px);
+  background: var(--card-surface);
+  border: 0;
+  box-shadow: 0 2px 5px rgb(86 57 28 / 4%);
+}
+.merch-tools,
+.merch-card footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.merch-tools {
+  min-height: 40px;
+}
+.merch-card button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 12px;
+}
+.merch-heart {
+  margin-left: auto;
+  background: transparent;
+  color: var(--ink);
+}
+.merch-heart[aria-pressed='true'] {
+  color: var(--price);
+}
+.merch-heart[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.merch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 20px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+}
+.merch-chip svg {
+  width: 15px;
+  height: 15px;
+}
+.chip-new {
+  color: #17613a;
+  background: #d8f5dc;
+}
+.chip-sales {
+  color: white;
+  background: #b72e1c;
+}
+.chip-best,
+.chip-combos {
+  color: #842b0e;
+  background: #ffdc83;
+}
+.merch-link {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.merch-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(110px, 10vw, 166px);
+  isolation: isolate;
+}
+.merch-art::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  left: 26%;
+  width: 48%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #50331945, transparent 72%);
+  z-index: -1;
+}
+.merch-art img {
+  width: 84%;
+  height: 85%;
+  object-fit: contain;
+  position: absolute;
+  filter: drop-shadow(1px 4px 3px #47270921);
+}
+.merch-link b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.3;
+  margin: 9px 0;
+}
+.merch-card footer strong,
+.merch-card footer del {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.merch-card footer strong {
+  color: var(--price);
+}
+.merch-card footer del {
+  font-size: 12px;
+  color: var(--muted);
+}
+.merch-add {
+  background: var(--brand);
+  color: white;
+}
+.merch-combo {
+  color: white;
+  background:
+    radial-gradient(ellipse at 115% 112%, #ffc531 0 32%, transparent 33%),
+    linear-gradient(125deg, #b43326, #ef533b);
+}
+.merch-combo .merch-heart,
+.merch-combo footer strong {
+  color: white;
+}
+.merch-combo .merch-add {
+  color: #ab321e;
+  background: white;
+}
+.merch-all {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  min-height: 130px;
+  border: 1.5px dashed #a87652;
+  color: #754421;
+  font-weight: 700;
+}
+@media (max-width: 1000px) {
+  .shelf[data-shelf] {
+    --columns: 3;
+  }
+}
+@media (max-width: 700px) {
+  .shelf[data-shelf] {
+    --columns: 2;
+  }
+  .merch-card button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .merch-chip {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}
+.merch-card:not(.merch-combo) .merch-art {
+  mix-blend-mode: multiply;
+}
 
-.shelf[data-shelf="combos"] {
-  display:flex;
-  flex-wrap:wrap;
+.shelf[data-shelf='combos'] {
+  display: flex;
+  flex-wrap: wrap;
 }
-.shelf[data-shelf="combos"] > * {
-  box-sizing:border-box;
-  flex:0 0 calc(1.5 * (100% - (var(--columns) - 1) * var(--shelf-gap)) / var(--columns));
+.shelf[data-shelf='combos'] > * {
+  box-sizing: border-box;
+  flex: 0 0 calc(1.5 * (100% - (var(--columns) - 1) * var(--shelf-gap)) / var(--columns));
 }
-@media (max-width:700px) {
-  .shelf[data-shelf="combos"] { justify-content:center; }
+@media (max-width: 700px) {
+  .shelf[data-shelf='combos'] {
+    justify-content: center;
+  }
 }
 
-/* Trace the pack silhouettes in the three original campaign crops. */
+/* Combo cards: double width, art frame tall enough to show the full pack image */
+.shelf[data-shelf='combos'] .merch-combo {
+  flex: 0 0 calc(2 * (100% - (var(--columns) - 1) * var(--shelf-gap)) / var(--columns));
+}
+.merch-combo {
+  color: white;
+  background:
+    radial-gradient(ellipse at 115% 112%, #ffc531 0 32%, transparent 33%),
+    linear-gradient(125deg, #b43326, #ef533b);
+  border-radius: var(--radius);
+  overflow: visible;
+}
+.merch-combo .merch-heart,
+.merch-combo footer strong {
+  color: white;
+}
+.merch-combo .merch-add {
+  color: #ab321e;
+  background: white;
+}
+.merch-combo .merch-art {
+  height: clamp(130px, 14vw, 200px);
+}
 .merch-combo .merch-art img {
-  width:auto;
-  height:auto;
-  max-width:92%;
-  max-height:90%;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -14%);
+  width: auto;
+  height: auto;
+  max-width: 115%;
+  max-height: none;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.5));
+  z-index: 3;
 }
-.merch-combo[data-id="office"] img {
-  clip-path:polygon(4% 29%,6% 26%,23% 25%,25% 33%,39% 30%,37% 3%,73% 3%,73% 39%,79% 42%,80% 49%,94% 52%,96% 55%,92% 93%,88% 96%,69% 97%,65% 94%,49% 93%,46% 97%,28% 97%,25% 92%,8% 92%,5% 88%);
+
+/* Combo cards show only the product image — no name/price inside */
+.merch-combo .merch-link b {
+  display: none;
 }
-.merch-combo[data-id="energy"] img {
-  clip-path:polygon(8% 32%,10% 27%,29% 26%,31% 32%,31% 20%,33% 16%,50% 14%,52% 18%,55% 18%,54% 5%,90% 8%,89% 17%,85% 29%,85% 70%,87% 94%,85% 96%,55% 94%,52% 97%,33% 97%,31% 94%,28% 97%,10% 97%);
-}
-.merch-combo[data-id="noodles"] img {
-  clip-path:polygon(5% 56%,12% 54%,15% 53%,14% 40%,31% 37%,34% 38%,32% 11%,34% 7%,43% 4%,64% 4%,74% 8%,75% 12%,72% 38%,79% 37%,85% 40%,84% 55%,97% 56%,98% 59%,95% 88%,91% 95%,75% 97%,68% 93%,65% 81%,45% 82%,42% 92%,36% 96%,18% 96%,12% 92%);
+.merch-combo footer {
+  display: none;
 }
 
 .featured-shelf.dop-section {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,4fr);
-  align-items:center;
-  gap:clamp(14px,2vw,30px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
 }
-.featured-shelf .shelf[data-shelf] { grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; }
-.arrival-intro p { margin:12px 0 18px; color:var(--muted); }
-.arrival-intro a { display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid var(--border); border-radius:12px; font-weight:700; }
-.arrival-offers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
-.arrival-offers > a { border-radius:var(--radius); overflow:hidden; }
-.arrival-offers > a:first-child { background:#ff654e; display:grid; place-items:center; }
-.arrival-offers > a:first-child img { display:block; width:100%; }
-.today-offer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6%; background:var(--card-surface); }
-.today-offer strong,.today-offer span span { display:block; }
-.today-offer strong { font-size:clamp(19px,2.2vw,34px); line-height:1.14; }
-.today-offer b { color:var(--price); font-size:clamp(24px,3.2vw,46px); }
-.today-offer img { width:32%; }
-@media(max-width:900px) {
-  .featured-shelf.dop-section { display:block; }
-  .arrival-intro { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
-  .arrival-intro p { display:none; }
-  .arrival-intro a { border:0; padding:0; color:var(--price); white-space:nowrap; }
+.featured-shelf .shelf[data-shelf] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
 }
-@media(max-width:600px) {
-  .featured-shelf .shelf[data-shelf] { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - 10px)/2); overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:5px; }
-  .featured-shelf .merch-card { scroll-snap-align:start; }
-  .arrival-intro h2 { font-size:19px; }
-  .arrival-intro a { font-size:13px; }
-  .arrival-offers { grid-template-columns:1fr; gap:12px; }
-  .today-offer img { max-width:85px; }
+.arrival-intro p {
+  margin: 12px 0 18px;
+  color: var(--muted);
+}
+.arrival-intro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.arrival-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.arrival-offers > a {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.arrival-offers > a:first-child {
+  background: #ff654e;
+  display: grid;
+  place-items: center;
+}
+.arrival-offers > a:first-child img {
+  display: block;
+  width: 100%;
+}
+.today-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6%;
+  background: var(--card-surface);
+}
+.today-offer strong,
+.today-offer span span {
+  display: block;
+}
+.today-offer strong {
+  font-size: clamp(19px, 2.2vw, 34px);
+  line-height: 1.14;
+}
+.today-offer b {
+  color: var(--price);
+  font-size: clamp(24px, 3.2vw, 46px);
+}
+.today-offer img {
+  width: 32%;
+}
+@media (max-width: 900px) {
+  .featured-shelf.dop-section {
+    display: block;
+  }
+  .arrival-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .arrival-intro p {
+    display: none;
+  }
+  .arrival-intro a {
+    border: 0;
+    padding: 0;
+    color: var(--price);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  .featured-shelf .shelf[data-shelf] {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 10px) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 5px;
+  }
+  .featured-shelf .merch-card {
+    scroll-snap-align: start;
+  }
+  .arrival-intro h2 {
+    font-size: 19px;
+  }
+  .arrival-intro a {
+    font-size: 13px;
+  }
+  .arrival-offers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .today-offer img {
+    max-width: 85px;
+  }
 }
 
-@media(min-width:901px) {
-  .featured-shelf-reverse.dop-section { grid-template-columns:minmax(0,4fr) minmax(0,1fr); }
-  .featured-shelf-reverse .arrival-intro { grid-column:2; grid-row:1; text-align:right; }
-  .featured-shelf-reverse .shelf { grid-column:1; grid-row:1; }
+@media (min-width: 901px) {
+  .featured-shelf-reverse.dop-section {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+  }
+  .featured-shelf-reverse .arrival-intro {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  .featured-shelf-reverse .shelf {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* =========================================================
+   HOMEPAGE — DOP NEW CAMPAIGN & DOP COMBO HEIGHT ALIGNMENT
+   ========================================================= */
+
+.shelves {
+  --dop-campaign-card-height: 224px;
+}
+
+/* DOP New — campaign banners */
+.shelves .arrival-offers {
+  align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.shelves .arrival-offers > a {
+  box-sizing: border-box;
+  height: var(--dop-campaign-card-height);
+  min-height: var(--dop-campaign-card-height);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.shelves .arrival-offers > a:first-child {
+  display: block;
+}
+
+.shelves .arrival-offers > a:first-child img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Weekly offer banner */
+.shelves .arrival-offers .today-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(16px, 2vw, 28px);
+  gap: clamp(10px, 1.4vw, 20px);
+  overflow: hidden;
+}
+
+.shelves .arrival-offers .today-offer > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.shelves .arrival-offers .today-offer strong {
+  display: block;
+  max-width: 13ch;
+  line-height: 1.12;
+}
+
+.shelves .arrival-offers .today-offer img {
+  display: block;
+  flex: 0 1 34%;
+  width: 34%;
+  max-width: 34%;
+  max-height: 82%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  margin: 0;
+}
+
+/* DOP Combo — match campaign banner height */
+.shelves .dop-section:has(> h2#Combos) .merch-card.merch-combo {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--dop-campaign-card-height);
+  min-height: var(--dop-campaign-card-height);
+}
+
+/* Keep combo image proportional */
+.shelves .dop-section:has(> h2#Combos) .merch-combo .merch-art {
+  min-height: 0;
+  height: 100%;
+}
+
+.shelves .dop-section:has(> h2#Combos) .merch-combo .merch-art img {
+  max-width: 94%;
+  max-height: 94%;
+  object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .shelves {
+    --dop-campaign-card-height: 188px;
+  }
+
+  .shelves .arrival-offers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .shelves .arrival-offers .today-offer {
+    padding: 14px 16px;
+  }
+
+  .shelves .dop-section:has(> h2#Combos) .merch-card.merch-combo {
+    height: var(--dop-campaign-card-height);
+    min-height: var(--dop-campaign-card-height);
+  }
 }
 
 

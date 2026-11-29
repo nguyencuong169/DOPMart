@@ -20,7 +20,6 @@ function renderCatalog() {
     if (onlyFavorites) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  document.querySelector('#mobile-fav')?.setAttribute('aria-current', onlyFavorites ? 'page' : '');
 }
 function leaveFavorites() {
   onlyFavorites = false;

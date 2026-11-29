@@ -41,6 +41,12 @@
         <a class="drawer-link" href="deals.html"><img src="public/assets/products/category-6.png" alt=""><span>Ưu đãi</span></a>
       </section>
     </div>`;
+  const currentGroup = new URLSearchParams(location.search).get('group');
+  header.querySelectorAll('.store-drawer-panel .drawer-link').forEach(link => {
+    const target = new URL(link.href, location.href);
+    const active = target.pathname === location.pathname && (target.hash === '#favorites' ? location.hash === '#favorites' : target.searchParams.get('group') === currentGroup && (target.searchParams.has('group') || !currentGroup && !target.hash));
+    if (active) link.setAttribute('aria-current','page');
+  });
   const toggle = header.querySelector('.store-search-toggle');
   toggle.onclick = () => {
     const open = header.classList.toggle('search-open');

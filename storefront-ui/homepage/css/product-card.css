@@ -259,3 +259,8 @@
  .merch-combo .merch-link b {font-size:16px;margin-bottom:7px}
  .merch-combo footer strong {font-size:18px}
 }
+
+/* Let the image and title inside the combo anchor participate in the card grid. */
+.merch-combo .merch-link {display:contents}
+.merch-combo .merch-art {grid-column:1;grid-row:2/4}
+.merch-combo .merch-link b {grid-column:2;grid-row:2}

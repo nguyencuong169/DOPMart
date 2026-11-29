@@ -7,7 +7,8 @@ function renderCatalog(){
  const matches=Object.keys(categoryOf).filter(id=>(group===null||String(categoryOf[id])===group)&&(!onlyFavorites||favorites.includes(id))&&catalog[id][0].toLocaleLowerCase('vi').includes(search.value.trim().toLocaleLowerCase('vi')));
  const order=document.querySelector('#sort').value;if(order!=='default')matches.sort((a,b)=>(catalog[a][1]-catalog[b][1])*(order==='asc'?1:-1));
  const splitCombos=group===null&&!onlyFavorites&&!search.value.trim(),combos=splitCombos?matches.filter(id=>categoryOf[id]===5):[],products=matches.filter(id=>!combos.includes(id));
- comboGrid.innerHTML=combos.map(id=>productCard(id,'combos')).join('');grid.innerHTML=products.map(id=>productCard(id)).join('');
+ comboGrid.innerHTML=combos.map(id=>productCard(id,'combos')).join('');grid.innerHTML=products.map(id=>productCard(id,group==='5'?'combos':'')).join('');
+ grid.classList.toggle('combo-grid',group==='5');
  comboSection.hidden=!combos.length;productSection.hidden=!products.length;document.querySelector('.empty').hidden=matches.length>0;
  const heading=document.querySelector('#product-heading');
  if(onlyFavorites)heading.innerHTML='<span>DOP Favorites</span>Sản phẩm yêu thích';

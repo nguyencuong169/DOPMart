@@ -29,8 +29,9 @@
 <button type="button" class="category" data-category="3">Bánh kẹo</button>
 <button type="button" class="category" data-category="4">Đồ khô</button><button type="button" class="category" data-category="5">Combo</button></div>
         </aside>
-        <section id="products"><h2>Danh sách sản phẩm</h2>
-          <div class="catalog-grid"></div>
+        <section id="catalog-results" aria-live="polite">
+          <section id="combo-section" class="catalog-group" hidden aria-labelledby="combo-heading"><h2 id="combo-heading"><span>DOP Combos</span>Combo tiết kiệm</h2><div class="catalog-grid combo-grid" id="combo-grid"></div></section>
+          <section id="product-section" class="catalog-group" aria-labelledby="product-heading"><h2 id="product-heading"><span>DOP Sản phẩm</span>Danh sách sản phẩm</h2><div class="catalog-grid" id="product-grid"></div></section>
           <p class="empty" hidden>Không tìm thấy sản phẩm.</p>
         </section>
       </div>

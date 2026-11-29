@@ -53,3 +53,6 @@ body.drawer-open { overflow:hidden; }
 .store-drawer-panel>.drawer-link:hover,.store-drawer-panel>.drawer-link:focus-visible,.store-drawer-panel>.drawer-link:active{background:#fff0ec;border-color:#f2b7ac;color:#b92f29;transform:translateX(2px)}
 .store-drawer-panel>.drawer-all{margin-bottom:6px;background:#fff4e5;border-color:#f4ddc0}
 @media(prefers-reduced-motion:reduce){.store-drawer-panel>.drawer-link{transition:none}}
+
+.store-drawer-panel>.drawer-link[aria-current="page"]{background:#ffe7e1;border-color:#e96a5e;color:#b72e27;box-shadow:inset 3px 0 0 #e94d45}
+.store-drawer-panel>.drawer-link[aria-current="page"] .drawer-symbol{background:#e94d45;color:#fff}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+<defs><linearGradient id="basket" x1="130" y1="270" x2="520" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7957"/><stop offset="1" stop-color="#D83D32"/></linearGradient><linearGradient id="bag" x1="230" y1="82" x2="322" y2="304" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE18A"/><stop offset="1" stop-color="#FFC531"/></linearGradient><linearGradient id="can" x1="400" y1="72" x2="472" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#FF6B62"/><stop offset="1" stop-color="#C92E36"/></linearGradient></defs>
+<ellipse cx="325" cy="466" rx="205" ry="24" fill="#75452B" opacity=".12"/>
+<path d="M166 222 218 96q8-19 27-13l76 23-13 206-142-90Z" fill="url(#bag)" stroke="#E8A52B" stroke-width="7"/><path d="m229 84 33-35q9-10 21-3l42 26-18 39-78-27Z" fill="#FFF0B9" stroke="#E8A52B" stroke-width="6"/>
+<path d="m314 115 75-42q17-10 28 7l65 111-111 99-57-175Z" fill="#F5E9D9" stroke="#D8B99C" stroke-width="7"/><path d="m388 79 38-31q12-9 22 4l48 61-44 37-64-71Z" fill="#FFF8ED" stroke="#D8B99C" stroke-width="6"/>
+<path d="M407 86q0-18 18-18h45q18 0 18 18v178h-81V86Z" fill="url(#can)"/><path d="M407 112h81v22h-81z" fill="#F8C74E"/><path d="M423 166q25-22 49 0v38h-49z" fill="#FFF4D9"/>
+<path d="M130 212q-6-19 13-27l328-94q19-6 25 13l55 187q6 19-13 25l-327 95q-19 6-25-13L130 212Z" fill="#F5C85A" stroke="#B87931" stroke-width="8"/>
+<path d="m145 224 331-95 48 161-330 95-49-161Z" fill="#FFF0CB"/><path d="m157 237 315-91 36 122-315 91-36-122Z" fill="#E7F0DA"/>
+<path d="M180 230q-7-26 18-35l82-29q24-9 33 15l42 112-134 49-41-112Z" fill="#5D9B56" stroke="#397747" stroke-width="7"/><path d="m204 200 83-29 18 42-84 29-17-42Z" fill="#A8D18C"/>
+<path d="M270 186q15-25 35-13 15-29 38-14l29 19-45 111-80-30 23-73Z" fill="#FF6D54"/><path d="M332 187q18-22 36-8 18-20 36-3l28 29-66 88-65-43 31-63Z" fill="#FFC531"/>
+<path d="M185 290q9-22 31-15l65 20-29 83-64-22q-21-8-13-29l10-37Z" fill="#F4B73E"/><path d="M378 244q9-22 31-15l62 19q22 8 14 30l-15 43-108-35 16-42Z" fill="#E64C3F"/>
+<path d="m123 206 28 96q15 50 66 35l288-84" stroke="url(#basket)" stroke-width="27" stroke-linecap="round"/><path d="m156 325 25 76q8 25 34 18l280-82q24-7 17-31l-8-26" stroke="#D94737" stroke-width="26" stroke-linecap="round"/><path d="m182 399 15 44q5 16 22 11l278-81q15-5 10-21l-14-47" stroke="#B8322D" stroke-width="10" stroke-linecap="round"/>
+<circle cx="225" cy="434" r="12" fill="#FFC531"/><circle cx="477" cy="361" r="12" fill="#FFC531"/><path d="m110 152 14-25m-2 39 27-6m-7 36 22 10M526 58l-8 28m24-20-5 25" stroke="#FFB82E" stroke-width="9" stroke-linecap="round"/>
+</svg>

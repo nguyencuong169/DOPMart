@@ -724,3 +724,91 @@
   }
 }
 
+
+
+/* Unified campaign hero: mobile keeps the desktop brand lockup and artwork. */
+.hero {
+  isolation: isolate;
+}
+.hero::after {
+  mix-blend-mode: multiply;
+  background-color: transparent;
+  /* Feather the artwork perimeter so no rectangular image matte is visible. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: clamp(250px, 76vw, 330px);
+    background:
+      url('../../public/assets/products/hero-art-top.webp') top right / 67% auto no-repeat,
+      radial-gradient(circle at 100% 30%, #ffdc77 0 17%, transparent 18%),
+      #fcf2e4;
+  }
+  .hero::after {
+    inset: auto 0 0 auto;
+    width: 62%;
+    height: 54%;
+    background: url('../../public/assets/products/hero-bottom.webp') bottom right / contain no-repeat;
+    background-color: transparent;
+  }
+  .hero-copy {
+    left: 5%;
+    top: 9%;
+    width: 56%;
+    padding: 0;
+  }
+  .hero-copy .campaign-brand {
+    --name-size: clamp(29px, 8.2vw, 42px);
+    display: grid;
+    margin: 0 0 12px;
+  }
+  .hero-copy .campaign-brand .campaign-name,
+  .hero-copy .campaign-brand .campaign-line {
+    display: block;
+  }
+  .hero-copy .mobile-title,
+  .hero-copy .mobile-desc {
+    display: none !important;
+  }
+  .hero-copy .desktop-desc {
+    display: block;
+    max-width: 29ch;
+    margin: 12px 0 14px;
+    font-size: clamp(11px, 3vw, 13px);
+    line-height: 1.45;
+  }
+  .hero-buttons {
+    display: flex;
+    margin-top: 12px;
+  }
+  .hero-buttons .btn {
+    min-height: 40px;
+    padding: 9px 13px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .hero-buttons .secondary {
+    display: none;
+  }
+}
+
+@media (min-width: 601px) {
+  .hero::after {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+  }
+}

@@ -30,11 +30,15 @@
       <button class="store-drawer-backdrop" type="button" aria-label="Đóng menu"></button>
       <section class="store-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu DOP Mart">
         <div class="store-drawer-head"><strong>Khám phá DOP Mart</strong><button class="store-drawer-close" type="button" aria-label="Đóng menu">×</button></div>
-        <a href="products.html">Tất cả sản phẩm</a>
-        <a href="products.html?group=0">Đồ uống</a><a href="products.html?group=1">Snack</a>
-        <a href="products.html?group=2">Mì &amp; Ăn liền</a><a href="products.html?group=3">Bánh kẹo</a>
-        <a href="products.html?group=4">Đồ khô</a><a href="products.html?group=5">Combo</a>
-        <a href="products.html#favorites">♡ Yêu thích</a><a href="deals.html">Ưu đãi</a>
+        <a class="drawer-link drawer-all" href="products.html"><span class="drawer-symbol">✦</span><span>Tất cả sản phẩm</span></a>
+        <a class="drawer-link" href="products.html?group=0"><img src="public/assets/products/category-0.png" alt=""><span>Đồ uống</span></a>
+        <a class="drawer-link" href="products.html?group=1"><img src="public/assets/products/category-1.png" alt=""><span>Snack</span></a>
+        <a class="drawer-link" href="products.html?group=2"><img src="public/assets/products/category-2.png" alt=""><span>Mì &amp; Ăn liền</span></a>
+        <a class="drawer-link" href="products.html?group=3"><img src="public/assets/products/category-3.png" alt=""><span>Bánh kẹo</span></a>
+        <a class="drawer-link" href="products.html?group=4"><img src="public/assets/products/category-4.png" alt=""><span>Đồ khô</span></a>
+        <a class="drawer-link" href="products.html?group=5"><img src="public/assets/products/category-5.png" alt=""><span>Combo</span></a>
+        <a class="drawer-link" href="products.html#favorites"><span class="drawer-symbol">♡</span><span>Yêu thích</span></a>
+        <a class="drawer-link" href="deals.html"><img src="public/assets/products/category-6.png" alt=""><span>Ưu đãi</span></a>
       </section>
     </div>`;
   const toggle = header.querySelector('.store-search-toggle');

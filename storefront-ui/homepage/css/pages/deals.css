@@ -51,3 +51,66 @@
 @media (max-width:600px) {
   .offer-copy h1 { white-space: nowrap; font-size: clamp(32px,10vw,54px); }
 }
+
+
+/* Roomier category offers: fewer columns, larger artwork and clearer hierarchy. */
+.deal-categories {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,1.35vw,20px);
+  padding-bottom:24px;
+}
+.deal-categories>a {
+  min-height:clamp(176px,17vw,238px);
+  padding:clamp(16px,1.5vw,24px);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  box-shadow:0 5px 16px rgb(65 42 24 / 6%);
+}
+.deal-categories>a h3 {position:relative;z-index:1;font-size:clamp(18px,1.55vw,24px);max-width:58%;line-height:1.2}
+.deal-categories>a p {position:relative;z-index:1;font-size:14px;margin:10px 0}
+.deal-categories>a>span {position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;font-size:20px;color:var(--brand)}
+.deal-categories>a img {width:53%;height:88%;right:0;bottom:0;object-fit:contain;object-position:right bottom;z-index:0}
+.deal-combo {
+  min-height:220px;
+  padding:16px 18px;
+  overflow:hidden;
+  border-radius:20px;
+  color:#fff;
+  background:radial-gradient(ellipse at 100% 100%,#ffc531 0 27%,transparent 27.5%),linear-gradient(125deg,#b83227,#ed5239 72%,#f47743);
+  box-shadow:0 8px 22px rgb(137 48 27 / 12%);
+}
+.deal-combo h3 {color:#fff;font-size:clamp(17px,1.45vw,22px);line-height:1.2;margin:0 0 12px}
+.deal-combo del {color:#ffe1d7}
+.deal-combo strong {color:#fff;font-size:clamp(20px,1.7vw,27px)}
+.deal-combo .cut {top:12px;left:14px;background:#ffdf79;color:#8b2c19;border-radius:20px;padding:6px 11px;z-index:2}
+.deal-combo .deal-art {height:clamp(145px,13vw,190px);max-height:none;filter:drop-shadow(0 9px 8px rgb(65 20 12 / 22%));}
+.deal-combo button {width:42px;height:42px;right:14px;bottom:14px;border-radius:13px;background:#fff;color:#b83227}
+.deal-combo button svg {width:22px;height:22px}
+@media(max-width:950px) {
+ .deal-categories {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+ .deal-categories {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .deal-categories>a {min-height:164px;padding:13px;border-radius:16px}
+ .deal-categories>a h3 {font-size:16px;max-width:65%}
+ .deal-categories>a p {font-size:12px;margin:7px 0}
+ .deal-categories>a img {width:58%;height:82%}
+ .deal-combo {min-height:190px;padding:12px;grid-template-columns:48% 1fr;gap:8px}
+ .deal-combo .deal-art {height:130px}
+ .deal-combo h3 {font-size:15px;margin-bottom:10px}
+ .deal-combo strong {font-size:19px}
+ .deal-combo button {width:38px;height:38px;right:10px;bottom:10px}
+}
+
+/* Combo category is presented as the same featured campaign card. */
+.deal-categories>a.deal-category-combo {
+  color:#fff;
+  background:radial-gradient(ellipse at 100% 100%,#ffc531 0 27%,transparent 27.5%),linear-gradient(125deg,#b83227,#ed5239 72%,#f47743);
+}
+.deal-categories>a.deal-category-combo h3,
+.deal-categories>a.deal-category-combo p,
+.deal-categories>a.deal-category-combo p b {color:#fff}
+.deal-categories>a.deal-category-combo>span {background:#fff;color:#b83227}

@@ -95,7 +95,7 @@
 }
 
 .category {
-  background: #f9f0e5;
+  background: var(--card-surface);
   border-radius: 20px;
   display: grid;
   justify-items: center;
@@ -129,7 +129,7 @@
 
 .products {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) 2.25fr;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 2.25fr);
   gap: 12px;
   padding-bottom: 32px;
 }
@@ -329,8 +329,11 @@
   }
 
   .categories {
-    grid-template-columns: repeat(7, 78px);
-    overflow: auto;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 24px) / 4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
     margin: 18px 0;
     gap: 8px;
   }
@@ -369,7 +372,7 @@
 .hero {
   position: relative;
   height: 24.87vw;
-  background: #fcf4eb url('../../assets/images/hero-top.webp') top / 100% auto no-repeat;
+  background: url('../../public/assets/products/hero-art-top.webp') top right / 51.823% auto no-repeat, radial-gradient(ellipse at -8% 67%, #ffdf80 0 10%, transparent 10.2%), #fcf4eb;
 }
 
 .hero::after {
@@ -378,7 +381,7 @@
   inset: auto 0 0 auto;
   width: 58.333%;
   height: 40.32%;
-  background: url('../../assets/images/hero-bottom.webp') bottom / 100% 100% no-repeat;
+  background: url('../../public/assets/products/hero-bottom.webp') bottom / 100% 100% no-repeat;
 }
 .hero-inner {
   display: block;
@@ -393,17 +396,29 @@
   z-index: 1;
 }
 
-.brand-title,
-.slogan {
-  position: absolute;
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  padding: 0;
-  margin: 0;
+@media (min-width:601px) {
+  .hero-copy { top: 9%; }
+  .hero .brand-title, .hero .slogan {
+    display: table;
+    width: fit-content;
+    line-height: 1.04;
+    font-weight: 700;
+    letter-spacing: -.055em;
+    transform: rotate(-5deg);
+  }
+  .hero .brand-title {
+    font-size: 5.35vw;
+    padding: .06em .43em .12em;
+    border-radius: .35em;
+    background: #ed3935;
+  }
+  .hero .slogan {
+    font-size: 2.65vw;
+    padding: .12em .46em;
+    margin: .15em 0 .67em;
+    background: #ffda72;
+  }
 }
-
 .hero-copy p {
   font-size: clamp(14px, 1.26vw, 20px);
 }
@@ -513,7 +528,7 @@
   .hero::after {
     width: 65%;
     height: 57%;
-    background-image: url('../../assets/images/mobile-basket.webp');
+    background-image: url('../../public/assets/products/mobile-basket.webp');
   }
 
   .hero-copy {
@@ -546,9 +561,7 @@
     font-size: 20px;
   }
 
-  .categories {
-    grid-template-columns: repeat(7, calc((100% - 24px) / 4));
-  }
+  .category { scroll-snap-align: start; }
 
   .product img {
     height: 125px;
@@ -608,6 +621,8 @@
   }
 
   .combo {
+    width: 100%;
+    min-width: 0;
     aspect-ratio: 418/224;
   }
 }
@@ -617,71 +632,17 @@
     height: clamp(270px, 72vw, 335px);
   }
 
-  .mobile-title,
-  .hero-copy .mobile-desc {
-    display: none;
-  }
-
-  .hero-copy {
-    top: 6%;
-    right: 4%;
-  }
-
-  .brand-title,
-  .slogan {
-    position: static;
-    clip-path: none;
-    width: fit-content;
-    height: auto;
-    display: block;
-  }
-
-  .brand-title {
-    font-size: clamp(32px, 9vw, 47px);
-    line-height: 1.15;
-    padding: 3px 14px;
-    border-radius: 12px;
-    letter-spacing: -1.3px;
-  }
-
-  .slogan {
-    font-size: clamp(15px, 4.6vw, 22px);
-    padding: 3px 10px;
-    margin: 2px 0 13px;
-    line-height: 1.3;
-  }
-
-  .hero-copy .desktop-desc {
-    display: block;
-    font-size: 12px;
-    line-height: 1.5;
-    max-width: 53%;
-  }
-
+  .hero-copy { top:10%; padding:0; }
+  .hero-copy .campaign-brand, .hero-copy .desktop-desc,
+  .hero-buttons .secondary { display:none; }
+  .mobile-title, .hero-copy .mobile-desc { display:block; }
+  .hero-copy .mobile-desc { margin:10px 0 14px; font-size:12px; }
   .hero::after {
-    width: 47%;
-    height: 54%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: right bottom;
+    width:54%; height:58%; background-size:contain;
+    background-repeat:no-repeat; background-position:right bottom;
   }
+  .hero-buttons .btn { min-height:44px; padding:10px 16px; }
 
-  .hero-buttons {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-
-  .hero-buttons .btn {
-    min-height: 32px;
-    padding: 6px 10px;
-    font-size: 12px;
-    border-radius: 10px;
-  }
-
-  .hero-buttons .secondary {
-    display: inline-flex;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

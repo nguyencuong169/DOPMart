@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sản phẩm | DOP Mart</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/pages/catalog.css" />
+  <link rel="stylesheet" href="css/header.css"><link rel="stylesheet" href="css/product-card.css"></head>
+
+  <body>
+    <header class="store-header" data-page="products"><script src="js/header.js"></script></header>
+    <main class="wrap catalog">
+      <div class="catalog-heading">
+        <h1>Sản phẩm</h1>
+        <label>Sắp xếp <select id="sort"><option value="default">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select></label>
+      </div>
+      <div class="catalog-layout">
+        <aside id="categories" aria-label="Danh mục sản phẩm">
+          <h2>Danh mục</h2>
+          <div class="filters"><button type="button" id="all">Tất cả</button>
+          <button type="button" class="category" data-category="0">Đồ uống</button>
+<button type="button" class="category" data-category="1">Snack</button>
+<button type="button" class="category" data-category="2">Mì &amp; Ăn liền</button>
+<button type="button" class="category" data-category="3">Bánh kẹo</button>
+<button type="button" class="category" data-category="4">Đồ khô</button><button type="button" class="category" data-category="5">Combo</button></div>
+        </aside>
+        <section id="products"><h2>Danh sách sản phẩm</h2>
+          <div class="catalog-grid"></div>
+          <p class="empty" hidden>Không tìm thấy sản phẩm.</p>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast" role="status" hidden></div>
+    <script src="js/bottom-nav.js"></script>
+<script src="js/cart-badge.js"></script><script src="js/catalog.js"></script><script src="js/product-card.js"></script><script src="js/storefront.js"></script>
+  </body>
+</html>

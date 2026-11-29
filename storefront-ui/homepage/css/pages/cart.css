@@ -24,7 +24,7 @@ body {
 .intro {
   min-height: 365px;
   padding: 12px 0 0 16%;
-  background: url('../../assets/images/cart-basket.webp') left bottom / 100% auto no-repeat;
+  background: url('../../public/assets/products/cart-basket.webp') left bottom / 100% auto no-repeat;
 }
 
 .intro h1 {
@@ -101,7 +101,7 @@ input[type='checkbox'] {
 
 .amount,
 .total strong {
-  color: var(--brand);
+  color: var(--price);
   font-variant-numeric: tabular-nums;
 }
 
@@ -321,7 +321,7 @@ summary small {
     inset: auto 0 0;
     height: 61%;
     z-index: -1;
-    background: url('../../assets/images/cart-basket.webp') left bottom / 100% 100% no-repeat;
+    background: url('../../public/assets/products/cart-basket.webp') left bottom / 100% 100% no-repeat;
     mask-image: linear-gradient(transparent, #000 13%);
   }
 

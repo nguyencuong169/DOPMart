@@ -30,7 +30,7 @@ function renderOrder() {
     const [name,price] = catalog[id];
     const amount = price * cart[id];
     subtotal += amount;
-    return '<div class="order-line"><img alt="" src="assets/images/'+(['office','energy','noodles'].includes(id) ? 'deals/' : '')+id+'.webp"><div><b>'+name+'</b><small>× '+cart[id]+'</small></div><strong>'+money(amount)+'</strong></div>';
+    return '<div class="order-line"><img alt="" src="public/assets/products/'+(['office','energy','noodles'].includes(id) ? 'deals/' : '')+id+'.webp"><div><b>'+name+'</b><small>× '+cart[id]+'</small></div><strong>'+money(amount)+'</strong></div>';
   });
   document.querySelector('#lines').innerHTML = lines.join('') || '<a href="cart.html">Quay về giỏ hàng để chọn sản phẩm →</a>';
   document.querySelector('#subtotal').textContent = document.querySelector('#total').textContent = money(subtotal);
@@ -42,9 +42,6 @@ function renderOrder() {
 renderOrder();
 window.addEventListener('pageshow',renderOrder);
 window.addEventListener('storage',renderOrder);
-document.querySelector('#cart').onclick = () => location.href = 'cart.html';
-document.querySelector('.menu').onclick = () => location.href = 'index.html#categories';
-document.querySelector('#favorites').onclick = () => location.href = 'index.html#products';
 form.onsubmit = event => {
   event.preventDefault();
   if (form.elements.remember.checked) {

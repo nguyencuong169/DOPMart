@@ -44,7 +44,7 @@ const titleWords = computed(() => 'Ở nhà có vợ, ở công ty có DOP.'.spl
       </div>
       <div class="about-teaser__image">
         <img
-          src="@/assets/products/drinks.webp"
+          src="/assets/products/collections/drinks.webp"
           alt="Soda trái cây 330ml — một trong các món sẵn có tại DOP Mart"
           width="640"
           height="640"

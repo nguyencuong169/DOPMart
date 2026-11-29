@@ -117,3 +117,7 @@ body:has(.catalog) { background: #fcfaf7; }
  .catalog-grid.combo-grid .merch-card.merch-combo {height:188px;min-height:188px;grid-template-columns:43% minmax(0,1fr);grid-template-rows:34px minmax(0,1fr) 42px;padding:10px 12px}
  .catalog-grid.combo-grid .merch-combo .merch-art img {width:94%;height:94%}
 }
+
+.catalog-grid.combo-grid .merch-combo .merch-link {display:contents}
+.catalog-grid.combo-grid .merch-combo .merch-art {grid-column:1;grid-row:2/4}
+.catalog-grid.combo-grid .merch-combo .merch-link b {grid-column:2;grid-row:2}

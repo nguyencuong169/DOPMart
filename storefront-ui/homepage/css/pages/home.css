@@ -658,3 +658,40 @@
     transform: none;
   }
 }
+
+
+/* Final alignment and image treatment refinements. */
+@media (max-width:600px) {
+  .hero::after {
+    background-image:url('../../public/assets/products/hero-bottom.webp');
+    background-size:contain;
+    background-position:right bottom;
+    background-repeat:no-repeat;
+  }
+  .category img {
+    background:transparent;
+    mix-blend-mode:multiply;
+    object-fit:contain;
+  }
+  .today-offer {
+    justify-content:space-between;
+    text-align:left;
+    min-width:0;
+  }
+  .today-offer > span {
+    flex:1 1 auto;
+    min-width:0;
+    text-align:left;
+  }
+  .today-offer img {
+    display:block;
+    flex:0 0 30%;
+    width:30%;
+    max-width:88px;
+    height:auto;
+    object-fit:contain;
+    object-position:center;
+    margin-inline:0;
+  }
+}
+.category img { background:transparent; }

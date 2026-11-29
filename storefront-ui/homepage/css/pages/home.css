@@ -329,8 +329,11 @@
   }
 
   .categories {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: auto;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 24px) / 4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
     margin: 18px 0;
     gap: 8px;
   }
@@ -558,9 +561,7 @@
     font-size: 20px;
   }
 
-  .categories {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  .category { scroll-snap-align: start; }
 
   .product img {
     height: 125px;

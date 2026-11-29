@@ -61,3 +61,11 @@ body:has(.catalog) { background: #fcfaf7; }
 
 .catalog-grid [data-id="choco"] img { object-fit: contain; padding: 7px 9%; }
 .catalog-grid [data-id="water"] img { transform: scale(1.09); }
+
+/* Keep the horizontal category filters clear of the sticky header. */
+@media(max-width:700px) {
+  .catalog-layout > aside { padding-top:8px; }
+  .catalog-layout > aside h2 { padding-top:2px; }
+  .catalog-layout .filters { margin-top:8px; padding-top:2px; scroll-margin-top:calc(60px + 12px); }
+  .catalog-layout > section { scroll-margin-top:76px; }
+}

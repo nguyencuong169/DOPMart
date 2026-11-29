@@ -183,3 +183,79 @@
  .merch-combo .merch-link b {font-size:15px}
  .merch-combo footer strong {font-size:17px}
 }
+
+
+/* Final combo-card system — match the wide campaign tile below DOP New. */
+.merch-card.merch-combo {
+  box-sizing:border-box;
+  min-height:224px;
+  height:224px;
+  width:100%;
+  padding:14px 18px;
+  border:0;
+  border-radius:var(--radius,18px);
+  display:grid;
+  grid-template-columns:minmax(0,48%) minmax(0,1fr);
+  grid-template-rows:40px minmax(0,1fr) 48px;
+  align-items:center;
+  column-gap:clamp(10px,1.5vw,22px);
+  overflow:hidden;
+  background:#ff654e;
+  color:#fff;
+}
+.merch-combo .merch-tools {grid-column:1/-1;grid-row:1;min-height:36px;z-index:2}
+.merch-combo .merch-link {
+  grid-column:1;grid-row:2/4;
+  min-width:0;height:100%;
+  display:flex;align-items:center;justify-content:center;
+}
+.merch-combo .merch-art {
+  width:100%;height:100%;min-height:0;
+  display:grid;place-items:center;
+  overflow:visible;
+}
+.merch-combo .merch-art::after {display:none}
+.merch-combo .merch-art img {
+  position:static;
+  display:block;
+  width:88%;
+  height:94%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  clip-path:none !important;
+  filter:drop-shadow(0 7px 8px rgb(74 29 16 / 18%));
+  image-rendering:auto;
+  transform:translateZ(0);
+}
+.merch-combo .merch-link b {
+  grid-column:2;grid-row:2;
+  align-self:end;
+  margin:0 0 10px;
+  color:#fff;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  font-size:clamp(17px,1.35vw,22px);
+  line-height:1.22;
+}
+.merch-combo footer {
+  grid-column:2;grid-row:3;
+  align-self:start;
+  min-width:0;
+}
+.merch-combo footer strong {font-size:clamp(19px,1.55vw,25px);color:#fff}
+.merch-combo footer del {color:#ffe4dc}
+.merch-combo .merch-chip {background:#ffdf79;color:#8b2c19}
+.merch-combo .merch-heart {color:#fff}
+.merch-combo .merch-add {width:44px;height:44px;background:#fff;color:#b83227;border-radius:13px}
+.shelf[data-shelf="combos"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.2vw,18px)}
+.shelf[data-shelf="combos"] > .merch-combo {width:auto;min-width:0}
+@media(max-width:700px) {
+ .shelf[data-shelf="combos"] {grid-template-columns:1fr}
+ .merch-card.merch-combo {height:188px;min-height:188px;padding:10px 12px;grid-template-columns:minmax(0,43%) minmax(0,1fr);grid-template-rows:34px minmax(0,1fr) 42px;column-gap:10px}
+ .merch-combo .merch-art img {width:94%;height:94%}
+ .merch-combo .merch-link b {font-size:16px;margin-bottom:7px}
+ .merch-combo footer strong {font-size:18px}
+}

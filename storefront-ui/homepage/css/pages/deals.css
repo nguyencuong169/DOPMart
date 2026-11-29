@@ -114,3 +114,48 @@
 .deal-categories>a.deal-category-combo p,
 .deal-categories>a.deal-category-combo p b {color:#fff}
 .deal-categories>a.deal-category-combo>span {background:#fff;color:#b83227}
+
+
+/* Deals combo cards: same 224px campaign tile and 48% product-art column. */
+.combo-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.deal-combo {
+  box-sizing:border-box;
+  height:224px;min-height:224px;
+  grid-template-columns:minmax(0,48%) minmax(0,1fr);
+  grid-template-rows:1fr;
+  align-items:center;
+  gap:clamp(10px,1.5vw,22px);
+  padding:14px 18px;
+  border:0;border-radius:18px;
+  overflow:hidden;
+  color:#fff;
+  background:#ff654e;
+  box-shadow:none;
+}
+.deal-combo .deal-art {
+  grid-column:1;grid-row:1;
+  display:block;
+  width:100%;height:190px;max-height:none;
+  object-fit:contain;object-position:center;
+  filter:drop-shadow(0 7px 8px rgb(74 29 16 / 18%));
+  image-rendering:auto;
+}
+.deal-combo>div {grid-column:2;grid-row:1;min-width:0;align-self:center;padding-bottom:8px}
+.deal-combo h3 {font-size:clamp(17px,1.35vw,22px);line-height:1.22;margin:0 0 10px;color:#fff}
+.deal-combo del {color:#ffe4dc}
+.deal-combo strong {font-size:clamp(19px,1.55vw,25px);color:#fff}
+.deal-combo .cut {top:12px;left:14px;background:#ffdf79;color:#8b2c19;z-index:2}
+.deal-combo button {right:14px;bottom:14px;background:#fff;color:#b83227;width:44px;height:44px;border-radius:13px}
+.deal-categories>a.deal-category-combo {min-height:224px;background:#ff654e}
+.deal-categories>a.deal-category-combo .deal-art {width:48%;height:90%;right:0;bottom:0;object-fit:contain;object-position:right center;filter:drop-shadow(0 7px 8px rgb(74 29 16 / 18%))}
+@media(max-width:950px){.combo-grid{grid-template-columns:1fr}}
+@media(max-width:600px) {
+ .combo-grid {grid-template-columns:1fr;gap:12px}
+ .deal-combo {height:188px;min-height:188px;grid-template-columns:43% minmax(0,1fr);padding:10px 12px;gap:10px}
+ .deal-combo .deal-art {height:160px}
+ .deal-combo h3 {font-size:16px;margin-bottom:7px}
+ .deal-combo strong {font-size:18px}
+ .deal-combo button {width:40px;height:40px;right:10px;bottom:10px}
+ .deal-categories>a.deal-category-combo {min-height:164px}
+ .deal-categories>a.deal-category-combo .deal-art {width:56%;height:82%}
+}

@@ -44,3 +44,12 @@ body.drawer-open { overflow:hidden; }
 @keyframes drawer-in { from { transform:translateX(-18px); opacity:.7; } to { transform:translateX(0); opacity:1; } }
 @media(prefers-reduced-motion:reduce) { .store-drawer-panel { animation:none; } }
 @media(max-width:700px) { .store-bar [aria-current="page"] { color:#c83b28; } }
+
+/* Category drawer: ivory surface, product artwork and coral selection. */
+.store-drawer-panel{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+.store-drawer-panel>.drawer-link{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:12px;min-height:56px;padding:6px 12px;border:1px solid transparent;border-radius:14px;color:#30271f;font-weight:650;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.drawer-link img{width:40px;height:40px;object-fit:contain;mix-blend-mode:multiply}
+.drawer-link .drawer-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff0e4;color:#c83b28;font-size:22px}
+.store-drawer-panel>.drawer-link:hover,.store-drawer-panel>.drawer-link:focus-visible,.store-drawer-panel>.drawer-link:active{background:#fff0ec;border-color:#f2b7ac;color:#b92f29;transform:translateX(2px)}
+.store-drawer-panel>.drawer-all{margin-bottom:6px;background:#fff4e5;border-color:#f4ddc0}
+@media(prefers-reduced-motion:reduce){.store-drawer-panel>.drawer-link{transition:none}}

@@ -812,3 +812,33 @@
     mask-composite: intersect;
   }
 }
+
+
+/* Category artwork alignment: fixed image box and centered icon anchor. */
+.categories .category {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.categories .category img {
+  display:block;
+  flex:0 0 52px;
+  width:64px;
+  height:52px;
+  max-width:100%;
+  margin:0 auto;
+  justify-self:center;
+  align-self:center;
+  object-position:center;
+  transform:none;
+}
+@media(max-width:600px) {
+  .categories .category img {width:58px;height:48px;flex-basis:48px;margin-inline:auto}
+}
+/* Hide the hairline where the two desktop basket artwork layers meet. */
+.hero::after {height:calc(40.32% + 16px);background-size:100% 100%;background-position:right bottom}
+@media(max-width:600px) {
+ .hero::after {height:calc(54% + 14px);background-position:right bottom;background-size:100% 100%}
+}

@@ -1,0 +1,163 @@
+.voucher-strip {margin:0 auto;width:96.5%;display:grid;grid-template-columns:1.04fr repeat(3,minmax(0,1fr));align-items:stretch;gap:1.3vw;padding:1.25vw 2.5vw;background:var(--surface);border-radius:22px;box-shadow:var(--shadow)}
+.voucher-intro,.voucher {display:flex;align-items:center;gap:clamp(8px,1vw,16px)}
+.voucher-strip svg {width:clamp(28px,3vw,46px);height:auto;flex:none;stroke:var(--brand);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.voucher-strip h2,.voucher-strip h3,.voucher-strip p {margin:0}
+.voucher-strip h2 {font-size:clamp(18px,1.65vw,26px);line-height:1.2}
+.voucher-strip p {font-size:clamp(12px,1vw,16px);line-height:1.35;margin-top:4px}
+.voucher {padding:12px 14px;min-height:90px;border-radius:14px;background:#fbdcd6}
+.voucher.yellow {background:#ffedc1}
+.voucher.yellow>span {display:grid;place-items:center;background:#ffbb00;color:white;font-size:24px;font-weight:700;border-radius:100%;width:40px;height:40px}
+.voucher h3 {font-size:clamp(17px,1.55vw,24px);line-height:1.15}
+.voucher button {margin-left:auto;align-self:flex-end;white-space:nowrap;border-radius:24px;background:var(--brand);color:white;padding:9px 14px;font-weight:700}
+@media(max-width:1040px){.voucher-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}}
+@media(max-width:580px){.voucher-strip{grid-template-columns:1fr;gap:10px}.voucher-intro{padding:4px}.voucher{min-height:76px}.voucher button{align-self:center}}
+
+.offer-hero{position:relative;display:grid;grid-template-columns:1.2fr 1fr .65fr;align-items:center;padding:.65vw 9.5%;gap:1vw;background:radial-gradient(ellipse at 3% 6%,#ffda73 0 9%,transparent 9.3%),radial-gradient(ellipse at 90% 100%,#fbd3c8 0 17%,transparent 17.3%),#fff7ed}
+.offer-copy strong,.offer-copy>b,.offer-stamp>*{display:table;border-radius:1em;transform:rotate(-4deg);padding:.18em .7em;background:var(--accent)}.offer-copy h1{font-size:clamp(44px,6vw,96px);letter-spacing:-.06em;font-weight:900;font-style:italic;line-height:1.1}.offer-copy>b{background:var(--brand);color:white;font-size:clamp(19px,2.5vw,42px);white-space:nowrap;font-style:italic}.offer-copy p{margin:1.1em 0;font-size:clamp(13px,1.1vw,18px)}.deal-art{width:100%;object-fit:contain}.offer-stamp{display:grid;justify-items:center;text-align:center;gap:14px}.offer-stamp span{background:var(--brand);color:white;font-size:clamp(18px,2vw,34px);font-weight:bold}.offer-stamp b{display:block;font-size:2em}.offer-stamp strong{font-size:clamp(18px,2vw,36px);border-radius:10px}
+.offers{width:93%;margin:auto}.offers header{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px;gap:12px}.offers h2,.offers h3,.offers p{margin:0}.offers header a{color:var(--brand);font-weight:bold}.combo-grid,.deal-categories{display:grid;gap:1.2vw}.combo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.deal-combo{position:relative;display:grid;grid-template-columns:54% 1fr;align-items:center;background:var(--surface);border-radius:18px;padding:10px;box-shadow:var(--shadow)}.deal-combo h3{font-size:clamp(14px,1.2vw,22px);margin-bottom:1em}.deal-combo strong{display:block;color:var(--price);font-size:1.35em}.deal-categories b{display:block;color:var(--brand);font-size:1.35em}.deal-combo del{color:var(--muted)}.cut,.deal-combo button{background:var(--brand);color:white;border-radius:12px;padding:6px 10px}.cut{position:absolute;top:6px;left:10px;transform:rotate(-7deg);font-weight:bold}.deal-combo button{position:absolute;bottom:9px;right:9px}.deal-categories{grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:16px}.deal-categories a{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;padding:14px;min-height:120px;background:#ffdccf}.deal-categories a:nth-child(2){background:#ffedbc}.deal-categories a:nth-child(3){background:#eddef3}.deal-categories a:nth-child(4){background:#d9f0dd}.deal-categories a:nth-child(5){background:#dbeaf7}.deal-categories img{position:absolute;width:54%;height:93%;right:1%;bottom:1%;z-index:-1}.deal-categories p{font-size:13px;margin:7px 0}.deal-categories span{background:white;border-radius:15px;padding:0 8px}
+@media(max-width:950px){.combo-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.deal-categories{grid-template-columns:repeat(3,1fr)}.offer-hero{padding:3vw}.offer-stamp{font-size:14px}}
+@media(max-width:600px){.offer-hero{grid-template-columns:1.2fr 1fr;position:relative;padding:16px}.offer-stamp{display:none}.offer-copy>b{white-space:normal}.deal-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.offers header a{font-size:12px}.combo-grid{grid-template-columns:1fr}.deal-combo img{max-height:142px}.offers h2{font-size:21px}}
+
+.header .mobile-search{display:none}
+.header .nav [aria-current]{background:#ffe4dc;border-radius:22px;padding:6px 14px}
+.offer-hero .deal-art{max-height:20.1vw}
+.deal-combo .deal-art{height:clamp(105px,9vw,145px)}
+.deal-categories img{border-radius:0}
+@media(max-width:600px){.offer-hero .deal-art{max-height:none}}
+.offer-copy strong{font-weight:700}
+.offer-stamp span{position:relative;isolation:isolate;background:transparent;padding:.55em 1em}
+.offer-stamp span::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brand);mask:url("/assets/products/deals/seal.svg") center/100% 100% no-repeat}
+.voucher{mask:radial-gradient(circle 6px at 0 50%,transparent 99%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 99%,#000) right/51% 100% no-repeat}
+@media(min-width:1001px){
+ .announcement{height:2.35vw;display:flex;align-items:center;justify-content:center;gap:6px;padding:0}
+ .header-inner{min-height:4.63vw}
+ .offer-hero{height:21.35vw}
+ .offer-copy p{margin:.7em 0}
+ .offer-copy h1{line-height:1.04}
+ .offer-copy .btn{min-height:36px;padding:8px 18px}
+ .offer-hero::after{content:"";position:absolute;bottom:1.6vw;left:33%;width:46px;height:14px;border-radius:10px;background:radial-gradient(circle at 17% 50%,var(--brand) 0 3px,transparent 4px),radial-gradient(circle at 50% 50%,#d6ac86 0 3px,transparent 4px),radial-gradient(circle at 83% 50%,#d6ac86 0 3px,transparent 4px),#fff7e7}
+}
+@media(max-width:600px){}
+
+.deal-combo button {display:grid;place-items:center;width:clamp(36px,3vw,48px);height:clamp(36px,3vw,48px);padding:0;color:white}
+.deal-combo button svg {width:52%;height:52%}
+.offer-stamp strong {display:flex;align-items:center;gap:.45em;transform:rotate(-7deg);background:#ffdc68;border:3px solid #ffe991;box-shadow:inset 0 0 0 2px #ffcf4e}
+.offer-stamp strong svg {color:#ec5630;width:1.4em;height:1.4em}
+.offer-stamp strong b {font-size:1em;line-height:1.08}
+.offer-copy h1,.offer-copy>b {position:relative;width:fit-content}
+.offer-copy h1::after {content:"";position:absolute;right:-1.5vw;top:35%;width:2vw;height:2.2vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 32' fill='none' stroke='%23fa8041' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M4 10l10-6M6 18h15M4 25l9 4'/%3E%3C/svg%3E") center/contain no-repeat}
+.offer-copy>b::after {content:"";position:absolute;width:25%;height:.35em;right:6%;bottom:-.5em;border-top:.14em solid #ffc531;border-radius:70%;transform:rotate(2deg)}
+@media(min-width:1001px){.offer-stamp{gap:.9vw}.offer-stamp span{font-size:2.25vw;padding:.65em .95em}.offer-stamp strong{width:18.5vw;justify-content:center;padding:.45em .3em}}
+@media (max-width:600px) {
+  .offer-copy h1 { white-space: nowrap; font-size: clamp(32px,10vw,54px); }
+}
+
+
+
+
+/* Roomier category offers: fewer columns, larger artwork and clearer hierarchy. */
+.deal-categories {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,1.35vw,20px);
+  padding-bottom:24px;
+}
+.deal-categories>a {
+  min-height:clamp(176px,17vw,238px);
+  padding:clamp(16px,1.5vw,24px);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  box-shadow:0 5px 16px rgb(65 42 24 / 6%);
+}
+.deal-categories>a h3 {position:relative;z-index:1;font-size:clamp(18px,1.55vw,24px);max-width:58%;line-height:1.2}
+.deal-categories>a p {position:relative;z-index:1;font-size:14px;margin:10px 0}
+.deal-categories>a>span {position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;font-size:20px;color:var(--brand)}
+.deal-categories>a img {width:53%;height:88%;right:0;bottom:0;object-fit:contain;object-position:right bottom;z-index:0}
+.deal-combo {
+  min-height:220px;
+  padding:16px 18px;
+  overflow:hidden;
+  border-radius:20px;
+  color:#fff;
+  background:radial-gradient(ellipse at 100% 100%,#ffc531 0 27%,transparent 27.5%),linear-gradient(125deg,#b83227,#ed5239 72%,#f47743);
+  box-shadow:0 8px 22px rgb(137 48 27 / 12%);
+}
+.deal-combo h3 {color:#fff;font-size:clamp(17px,1.45vw,22px);line-height:1.2;margin:0 0 12px}
+.deal-combo del {color:#ffe1d7}
+.deal-combo strong {color:#fff;font-size:clamp(20px,1.7vw,27px)}
+.deal-combo .cut {top:12px;left:14px;background:#ffdf79;color:#8b2c19;border-radius:20px;padding:6px 11px;z-index:2}
+.deal-combo .deal-art {height:clamp(145px,13vw,190px);max-height:none;filter:drop-shadow(0 9px 8px rgb(65 20 12 / 22%));}
+.deal-combo button {width:42px;height:42px;right:14px;bottom:14px;border-radius:13px;background:#fff;color:#b83227}
+.deal-combo button svg {width:22px;height:22px}
+@media(max-width:950px) {
+ .deal-categories {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+ .deal-categories {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .deal-categories>a {min-height:164px;padding:13px;border-radius:16px}
+ .deal-categories>a h3 {font-size:16px;max-width:65%}
+ .deal-categories>a p {font-size:12px;margin:7px 0}
+ .deal-categories>a img {width:58%;height:82%}
+ .deal-combo {min-height:190px;padding:12px;grid-template-columns:48% 1fr;gap:8px}
+ .deal-combo .deal-art {height:130px}
+ .deal-combo h3 {font-size:15px;margin-bottom:10px}
+ .deal-combo strong {font-size:19px}
+ .deal-combo button {width:38px;height:38px;right:10px;bottom:10px}
+}
+
+/* Combo category is presented as the same featured campaign card. */
+.deal-categories>a.deal-category-combo {
+  color:#fff;
+  background:radial-gradient(ellipse at 100% 100%,#ffc531 0 27%,transparent 27.5%),linear-gradient(125deg,#b83227,#ed5239 72%,#f47743);
+}
+.deal-categories>a.deal-category-combo h3,
+.deal-categories>a.deal-category-combo p,
+.deal-categories>a.deal-category-combo p b {color:#fff}
+.deal-categories>a.deal-category-combo>span {background:#fff;color:#b83227}
+
+
+/* Deals combo cards: same 224px campaign tile and 48% product-art column. */
+.combo-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.deal-combo {
+  box-sizing:border-box;
+  height:224px;min-height:224px;
+  grid-template-columns:minmax(0,48%) minmax(0,1fr);
+  grid-template-rows:1fr;
+  align-items:center;
+  gap:clamp(10px,1.5vw,22px);
+  padding:14px 18px;
+  border:0;border-radius:18px;
+  overflow:hidden;
+  color:#fff;
+  background:#ff654e;
+  box-shadow:none;
+}
+.deal-combo .deal-art {
+  grid-column:1;grid-row:1;
+  display:block;
+  width:100%;height:190px;max-height:none;
+  object-fit:contain;object-position:center;
+  filter:drop-shadow(0 7px 8px rgb(74 29 16 / 18%));
+  image-rendering:auto;
+}
+.deal-combo>div {grid-column:2;grid-row:1;min-width:0;align-self:center;padding-bottom:8px}
+.deal-combo h3 {font-size:clamp(17px,1.35vw,22px);line-height:1.22;margin:0 0 10px;color:#fff}
+.deal-combo del {color:#ffe4dc}
+.deal-combo strong {font-size:clamp(19px,1.55vw,25px);color:#fff}
+.deal-combo .cut {top:12px;left:14px;background:#ffdf79;color:#8b2c19;z-index:2}
+.deal-combo button {right:14px;bottom:14px;background:#fff;color:#b83227;width:44px;height:44px;border-radius:13px}
+.deal-categories>a.deal-category-combo {min-height:224px;background:#ff654e}
+.deal-categories>a.deal-category-combo .deal-art {width:48%;height:90%;right:0;bottom:0;object-fit:contain;object-position:right center;filter:drop-shadow(0 7px 8px rgb(74 29 16 / 18%))}
+@media(max-width:950px){.combo-grid{grid-template-columns:1fr}}
+@media(max-width:600px) {
+ .combo-grid {grid-template-columns:1fr;gap:12px}
+ .deal-combo {height:188px;min-height:188px;grid-template-columns:43% minmax(0,1fr);padding:10px 12px;gap:10px}
+ .deal-combo .deal-art {height:160px}
+ .deal-combo h3 {font-size:16px;margin-bottom:7px}
+ .deal-combo strong {font-size:18px}
+ .deal-combo button {width:40px;height:40px;right:10px;bottom:10px}
+ .deal-categories>a.deal-category-combo {min-height:164px}
+ .deal-categories>a.deal-category-combo .deal-art {width:56%;height:82%}
+}

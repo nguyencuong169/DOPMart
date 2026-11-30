@@ -1,0 +1,60 @@
+.store-header { position: sticky; top: 0; z-index: 20; background: #fffcf8; border-bottom: 1px solid var(--border); }
+.store-bar { width: min(90%, var(--container)); margin: auto; min-height: 76px; display: flex; gap: clamp(12px,2vw,32px); align-items: center; }
+.store-logo { width: clamp(126px,13vw,194px); flex: none; }
+.store-logo svg { width: 100%; height: auto; display: block; }
+.store-logo .mobile-wordmark { display: none; }
+.store-bar nav, .store-actions { display: flex; align-items: center; }
+.store-bar nav { gap: clamp(12px,1.65vw,26px); font-weight: bold; font-size: 14px; white-space: nowrap; }
+.store-bar svg:not(.store-logo svg) { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.store-search { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 100px; border: 1px solid var(--border); border-radius: 24px; padding: 8px 14px; }
+.store-search > svg { flex: none; }
+.store-search input { width: 100%; min-width: 0; border: none; background: transparent; color: var(--ink); }
+.store-actions a, .store-actions button, .store-menu { position: relative; display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--ink); }
+.store-bar [aria-current="page"] { background: #ffe6df; border-radius: 16px; }
+.store-bar nav [aria-current="page"] { outline: 5px solid #ffe6df; }
+.store-header #cart .cart-count { position: absolute; top: 0; right: 0; min-width: 18px; min-height: 18px; padding: 0 4px; line-height: 18px; }
+.store-header #cart .is-empty, .store-menu, .store-actions .store-search-toggle { display: none; }
+@media(max-width:1000px) {
+  .store-bar nav { display: none; }
+  .store-menu { display: grid; }
+  .store-bar { width: calc(100% - 32px); gap: 10px; min-height: 64px; }
+}
+@media(max-width:700px) {
+  .store-bar { width: calc(100% - 16px); gap: 4px; min-height: 60px; }
+  .store-logo { width: 112px; }
+  .store-logo .desktop-wordmark { display: none; }
+  .store-logo .mobile-wordmark { display: block; }
+  .store-actions { margin-left: auto; }
+  .store-actions .store-search-toggle { display: grid; }
+  .store-actions #favorites, .store-actions .store-account, .store-search { display: none; }
+  .search-open .store-search { display: flex; position: absolute; top: 100%; left: 8px; right: 8px; background: var(--surface); box-shadow: var(--shadow); }
+}
+
+/* Functional slide-in menu for tablet and mobile. */
+.store-menu { border:0; padding:0; cursor:pointer; }
+.store-drawer[hidden] { display:none; }
+.store-drawer { position:fixed; inset:0; z-index:50; }
+.store-drawer-backdrop { position:absolute; inset:0; width:100%; height:100%; background:rgb(23 20 13 / 42%); }
+.store-drawer-panel { position:absolute; inset:0 auto 0 0; width:min(84vw,360px); overflow:auto; padding:22px 18px calc(24px + env(safe-area-inset-bottom)); background:var(--surface); box-shadow:var(--shadow-hover); display:flex; flex-direction:column; gap:4px; animation:drawer-in .2s ease-out; }
+.store-drawer-head { display:flex; align-items:center; justify-content:space-between; padding:4px 2px 18px; margin-bottom:8px; border-bottom:1px solid var(--border); font-size:18px; color:var(--ink); }
+.store-drawer-close { width:40px; height:40px; border-radius:50%; background:color-mix(in srgb, var(--ink) 8%, transparent); color:var(--ink); font-size:28px; line-height:1; border:none; cursor:pointer; }
+.store-drawer-close:hover { background:color-mix(in srgb, var(--ink) 16%, transparent); }
+.store-drawer-panel > a { display:grid; grid-template-columns:42px 1fr; align-items:center; gap:12px; min-height:56px; padding:6px 12px; border:1px solid transparent; border-radius:14px; color:var(--ink); font-weight:650; text-decoration:none; transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease; outline:none; }
+.store-drawer-panel > a:hover, .store-drawer-panel > a:focus-visible { background:color-mix(in srgb, var(--brand) 8%, transparent); border-color:color-mix(in srgb, var(--brand) 30%, transparent); color:var(--price); transform:translateX(2px); }
+.store-drawer-panel > a:focus-visible { box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 35%, transparent); }
+body.drawer-open { overflow:hidden; }
+@keyframes drawer-in { from { transform:translateX(-18px); opacity:.7; } to { transform:translateX(0); opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .store-drawer-panel { animation:none; } }
+@media(max-width:700px) { .store-bar [aria-current="page"] { color:#c83b28; } }
+
+/* Category drawer: ivory surface, product artwork and coral selection. */
+.store-drawer-panel{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+.store-drawer-panel>.drawer-link{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:12px;min-height:56px;padding:6px 12px;border:1px solid transparent;border-radius:14px;color:var(--ink);font-weight:650;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.drawer-link img{width:40px;height:40px;object-fit:contain;mix-blend-mode:multiply;opacity:.9}
+.drawer-link .drawer-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb, var(--brand) 12%, transparent);color:var(--price);font-size:22px}
+.store-drawer-panel>.drawer-link:hover,.store-drawer-panel>.drawer-link:focus-visible,.store-drawer-panel>.drawer-link:active{background:color-mix(in srgb, var(--brand) 8%, transparent);border-color:color-mix(in srgb, var(--brand) 30%, transparent);color:var(--price);transform:translateX(2px)}
+.store-drawer-panel>.drawer-all{margin-bottom:6px;background:color-mix(in srgb, var(--accent) 12%, transparent);border-color:color-mix(in srgb, var(--accent) 30%, transparent)}
+@media(prefers-reduced-motion:reduce){.store-drawer-panel>.drawer-link{transition:none}}
+
+.store-drawer-panel>.drawer-link[aria-current="page"]{background:color-mix(in srgb, var(--brand) 16%, transparent);border-color:var(--brand);color:var(--price);box-shadow:inset 3px 0 0 var(--brand)}
+.store-drawer-panel>.drawer-link[aria-current="page"] .drawer-symbol{background:var(--brand);color:#fff}
